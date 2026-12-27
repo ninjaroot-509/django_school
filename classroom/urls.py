@@ -1,5 +1,5 @@
 from django.urls import include, path
-from django.conf.urls import url
+from django.urls import re_path
 from django.views.generic import TemplateView
 from .views import *
 
@@ -8,10 +8,10 @@ urlpatterns = [
     path('verification/', classroom.bevalide, name='bevalide'),
     path('Profile-edite/', classroom.ProfileUpdateView.as_view(), name='profile-update'),
     path('Profile', TemplateView.as_view(template_name='classroom/profile.html'), name='profile'),
-    url(r'Blog/$', classroom.post_list, name='blog'),
-    url(r'About/$', TemplateView.as_view(template_name='classroom/about.html'), name='about'),
-    url(r'Contact/$', classroom.contact, name='contact'),
-    url(r'^(?P<year>\d{4})/(?P<month>\d{2})/(?P<day>\d{2})/'r'(?P<post>[-\w]+)/$',classroom.post_detail,name='post_detail'),
+    re_path(r'Blog/$', classroom.post_list, name='blog'),
+    re_path(r'About/$', TemplateView.as_view(template_name='classroom/about.html'), name='about'),
+    re_path(r'Contact/$', classroom.contact, name='contact'),
+    re_path(r'^(?P<year>\d{4})/(?P<month>\d{2})/(?P<day>\d{2})/'r'(?P<post>[-\w]+)/$',classroom.post_detail,name='post_detail'),
     
     path('Eleves/', include(([
         path('Dashboard/', students.viewe, name='viewe'),
@@ -19,10 +19,10 @@ urlpatterns = [
         path('Classes/', students.StudentClassesView.as_view(), name='student_classes'),
         path('taken/', students.TakenQuizListView.as_view(), name='taken_quiz_list'),
         path('Examen/<int:pk>/', students.take_quiz, name='take_quiz'),
-        url(r'^enroll-course/$', students.StudentEnrollCourseView.as_view(), name='student_enroll_course'),
-        url(r'^Cours/$', students.StudentCourseListView.as_view(), name='student_course_list'),
-        url(r'^Cours/(?P<pk>\d+)/$', students.StudentCourseDetailView.as_view(), name='student_course_detail'),
-        url(r'^Cours/(?P<pk>\d+)/(?P<module_id>\d+)/$', students.StudentCourseDetailView.as_view(), name='student_course_detail_module'),
+        re_path(r'^enroll-course/$', students.StudentEnrollCourseView.as_view(), name='student_enroll_course'),
+        re_path(r'^Cours/$', students.StudentCourseListView.as_view(), name='student_course_list'),
+        re_path(r'^Cours/(?P<pk>\d+)/$', students.StudentCourseDetailView.as_view(), name='student_course_detail'),
+        re_path(r'^Cours/(?P<pk>\d+)/(?P<module_id>\d+)/$', students.StudentCourseDetailView.as_view(), name='student_course_detail_module'),
     ], 'classroom'), namespace='students')),
 
     path('Kinders/', include(([
